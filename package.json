@@ -1,0 +1,19 @@
+{
+  "name": "simulasi-pinjaman",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulasi Pinjaman – PWA wrapped as Android APK with Capacitor",
+  "scripts": {
+    "cap:sync": "cap sync android",
+    "cap:add": "cap add android",
+    "build:debug": "cd android && gradlew.bat assembleDebug",
+    "build:release": "cd android && gradlew.bat assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.4.3",
+    "@capacitor/core": "7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.4.3"
+  }
+}

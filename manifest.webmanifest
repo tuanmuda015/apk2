@@ -1,0 +1,16 @@
+{
+  "name": "Simulasi Pinjaman",
+  "short_name": "SimPin",
+  "description": "Hitung angsuran pinjaman cepat dan akurat – Amanah, Kupedes, Arrum, Kreasi, KUR.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F6FB",
+  "theme_color": "#0891B2",
+  "lang": "id",
+  "icons": [
+    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icons/maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

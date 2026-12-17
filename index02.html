@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi Pinjaman – Prototype UI (Figma-style)</title>
+<style>
+:root{--t:#c1121f;--t2:#a50f1b;--soft:#fdecea;--bg:#faf6f0;--line:#eadede;--ink:#1d2430;--mute:#8a93a2;--dark1:#5a1a22;--dark2:#3c0f16;--ok:#14a46b}
+*{box-sizing:border-box;margin:0;font-family:Poppins,"Segoe UI",system-ui,sans-serif}
+html,body{height:100%;overflow:hidden;background:#E5E5E5}
+/* Figma chrome */
+.top{position:fixed;top:0;left:0;right:0;height:44px;background:#2C2C2C;color:#ddd;display:flex;align-items:center;gap:16px;padding:0 14px;font-size:12px;z-index:10}
+.top b{color:#fff}.top .sp{flex:1}
+.top button{background:#444;border:0;color:#fff;width:26px;height:26px;border-radius:6px;cursor:pointer}
+.left,.right{position:fixed;top:44px;bottom:0;width:200px;background:#2C2C2C;color:#bbb;font-size:12px;padding:12px;z-index:10;overflow:auto}
+.left{left:0}.right{right:0}
+h6{font-size:11px;color:#888;margin:10px 0 6px;text-transform:uppercase;letter-spacing:.5px}
+.left a{display:block;padding:6px 8px;border-radius:5px;cursor:pointer}.left a:hover{background:#3b3b3b;color:#fff}
+.sw{display:flex;align-items:center;gap:8px;margin:5px 0}.sw i{width:16px;height:16px;border-radius:4px;display:inline-block}
+#viewport{position:fixed;top:44px;left:200px;right:200px;bottom:0;overflow:hidden;cursor:grab;background:#E5E5E5 radial-gradient(#c4c4c4 1px,transparent 1px);background-size:20px 20px}
+#canvas{position:absolute;left:0;top:0;transform-origin:0 0;padding:60px;display:flex;gap:70px;width:max-content}
+.flabel{font-size:13px;color:#555;margin-bottom:10px}
+.note{width:200px;font-size:12px;color:#555;line-height:1.5;margin-top:14px}
+/* Phone */
+.phone{width:375px;height:780px;background:var(--bg);border-radius:36px;box-shadow:0 0 0 1px #d0d0d0,0 20px 50px rgba(0,0,0,.18);position:relative;overflow:hidden;color:var(--ink);display:flex;flex-direction:column}
+.status{height:40px;padding:12px 24px 0;display:flex;justify-content:space-between;font-size:12px;font-weight:600;flex-shrink:0;position:relative;z-index:2}
+.hero{background:linear-gradient(180deg,var(--dark1),var(--dark2));color:#fff;padding:0 20px 78px;border-radius:0 0 32px 32px;margin-top:-40px;padding-top:52px;flex-shrink:0}
+.hero .tp{display:flex;justify-content:space-between;align-items:center}
+.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:22px;font-weight:700;line-height:1.2}
+.hero p.s{font-size:12px;opacity:.9;margin-top:8px}
+.logo{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:20px;font-weight:700}
+.main{flex:1;padding:0 16px;margin-top:-56px;overflow:hidden;position:relative}
+.card{background:#fff;border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 4px 18px rgba(31,45,61,.06)}
+h2{font-size:16px;font-weight:600}
+.mute{color:var(--mute);font-size:12px}
+.link{color:var(--t2);font-size:13px;font-weight:600}
+.lbl{display:block;margin:14px 0 6px;font-size:12px;font-weight:600;color:#5d6675}.lbl small{font-weight:400;color:var(--mute)}
+.amount{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:16px;padding:4px 16px}
+.amount.f{border-color:var(--t);box-shadow:0 0 0 4px rgba(193,18,31,.12)}
+.amount span{font-size:17px;font-weight:600;color:var(--mute)}.amount b{font-size:24px;padding:6px 0}
+.amount b.ph{color:#c8cdd6}
+.tenors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tenors div{border:1.5px solid var(--line);border-radius:14px;text-align:center;padding:8px 0;font-weight:700;font-size:16px}
+.tenors small{display:block;font-weight:400;font-size:10px;color:var(--mute)}
+.tenors .on{background:var(--t);border-color:var(--t);color:#fff}.tenors .on small{color:#ffd9d9}
+.lock{background:#f3f4f6;border-radius:14px;padding:12px 14px;font-size:13px;color:var(--mute);display:flex;gap:8px}
+.lock.v{color:var(--ink);font-weight:600}
+.acts{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:16px}
+.btn{padding:14px;border-radius:16px;border:0;font-weight:700;font-size:14px;text-align:center;background:var(--soft);color:var(--t2)}
+.btn.p{background:linear-gradient(135deg,var(--t),var(--t2));color:#fff;box-shadow:0 8px 16px rgba(193,18,31,.3)}
+.btn.o{border:1.5px solid var(--t);background:#fff;color:var(--t)}
+.btn.d{background:#fff;border:1.5px solid #f0a5a5;color:#d33}
+.prodbar{display:flex;justify-content:space-between;align-items:center;font-size:13px;background:var(--soft);padding:10px 14px;border-radius:14px}
+.tabbar{height:84px;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.06);display:flex;justify-content:space-around;padding-top:12px;font-size:10px;color:var(--mute);flex-shrink:0;position:relative;z-index:3}
+.tabbar div{text-align:center;width:70px}.tabbar i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
+.tabbar .on{color:var(--t);font-weight:700}.tabbar .on i{background:var(--soft);border-radius:14px;padding:2px 0}
+.badge{position:absolute;margin-left:10px;background:var(--t);color:#fff;border-radius:10px;font-size:9px;padding:1px 6px;font-style:normal!important}
+/* slider */
+.slide{border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(31,45,61,.1)}
+.art{height:150px;position:relative;display:grid;place-items:center;color:#fff}
+.art .tag{position:absolute;left:14px;top:14px;background:rgba(0,0,0,.22);font-size:10px;padding:4px 10px;border-radius:20px}
+.sbody{padding:16px}.sbody h3{font-size:18px}.sbody p{font-size:12px;color:#5d6675;margin:6px 0 10px;line-height:1.5}
+.facts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.facts span{background:var(--soft);color:var(--t2);font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px}
+.dots{display:flex;gap:6px;justify-content:center;margin:12px 0}.dots i{width:8px;height:8px;border-radius:8px;background:#d9cfcf}.dots i.on{width:24px;background:var(--t)}
+.last{background:#fff;border-radius:20px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 18px rgba(31,45,61,.06)}
+.last b{font-size:18px;display:block}
+/* result */
+.res{background:linear-gradient(135deg,var(--t),var(--dark1));color:#fff;border-radius:24px;padding:20px;margin-bottom:14px;box-shadow:0 10px 24px rgba(193,18,31,.3)}
+.res small{opacity:.85;font-size:12px}.res strong{display:block;font-size:30px;margin:4px 0 12px}
+.res .sub{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.25);padding-top:10px;font-size:12px}
+.rw{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:12.5px}.rw span{color:#5d6675}
+.rw.t{border:0;font-weight:700;color:var(--t2);font-size:14px}.rw.t span{color:var(--t2)}
+/* history */
+.hc{background:#fff;border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 4px 18px rgba(31,45,61,.06)}
+.hc .tp{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+.hc b.a{font-size:20px;display:block;margin:6px 0 2px}.hc .m{font-size:12px;color:#5d6675}
+.hc .ac{display:flex;gap:8px;margin-top:10px}.hc .ac span{flex:1;text-align:center;font-size:12px;font-weight:600;padding:8px;border-radius:12px;background:var(--soft);color:var(--t2)}.hc .ac span.x{background:#f3f4f6;color:#888}
+.empty{text-align:center;padding:30px 20px;color:var(--mute);font-size:12px}.empty .ico{width:64px;height:64px;border-radius:50%;background:var(--soft);color:var(--t);display:grid;place-items:center;font-size:28px;margin:0 auto 10px}.empty b{display:block;color:var(--ink);font-size:14px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:11px;text-align:center}th{background:var(--soft);color:var(--t2);padding:7px 2px}td{padding:7px 2px;border-bottom:1px solid var(--line)}td:first-child{text-align:left;font-weight:600}
+ol{padding-left:18px;font-size:12px;line-height:1.9;color:#5d6675}
+/* splash */
+.splash{background:linear-gradient(160deg,var(--dark1),var(--dark2));color:#fff}
+.sp-c{position:absolute;border-radius:50%;background:rgba(255,255,255,.06)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}.pills span{background:rgba(255,255,255,.14);padding:6px 12px;border-radius:20px;font-size:11px}
+.spbtn{background:#fff;color:var(--t2);font-weight:700;padding:15px;border-radius:30px;text-align:center}
+/* sheet & dialog */
+.dim{position:absolute;inset:0;background:rgba(15,5,8,.55);z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:14px 18px 24px;z-index:6}
+.grab{width:44px;height:4px;border-radius:4px;background:#ddd;margin:0 auto 12px}
+.dlg{position:absolute;left:24px;right:24px;top:300px;background:#fff;border-radius:24px;padding:22px;z-index:6;text-align:center}
+.dlg .acts{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;margin-top:8px;font-size:13px}
+.opt .r{width:16px;height:16px;border-radius:50%;border:2px solid #ccc}.opt.on{border-color:var(--t);background:var(--soft)}.opt.on .r{border:5px solid var(--t)}.opt.off{opacity:.55}
+.opt small{display:block;color:var(--mute);font-size:10.5px}.opt em{margin-left:auto;font-size:10px;background:#eee;padding:2px 8px;border-radius:10px;font-style:normal}
+.toast{position:absolute;bottom:100px;left:50%;transform:translateX(-50%);background:#222;color:#fff;font-size:12px;padding:10px 18px;border-radius:20px;z-index:7}
+</style>
+</head>
+<body>
+<div class="top"><b>◆ Simulasi Pinjaman</b><span>Mobile App UI · v1.0</span><span class="sp"></span><button onclick="zoom(.8)">−</button><span id="zl">100%</span><button onclick="zoom(1.25)">+</button><button onclick="fit()">⤢</button></div>
+<div class="left"><h6>Pages</h6><a>📄 Onboarding</a><a>📄 Simulasi Flow</a><a>📄 States &amp; Overlays</a><h6>Frames</h6>
+<a onclick="go(0)">▢ 01 Splash</a><a onclick="go(1)">▢ 02 Beranda</a><a onclick="go(2)">▢ 03 Pilih Produk</a><a onclick="go(3)">▢ 04 Kalkulator (kosong)</a><a onclick="go(4)">▢ 05 Kalkulator (terisi)</a><a onclick="go(5)">▢ 06 Hasil Simulasi</a><a onclick="go(6)">▢ 07 Riwayat</a><a onclick="go(7)">▢ 08 Detail Simulasi</a><a onclick="go(8)">▢ 09 Riwayat Kosong</a><a onclick="go(9)">▢ 10 Konfirmasi Hapus</a><a onclick="go(10)">▢ 11 Tentang</a></div>
+<div class="right"><h6>Design</h6><div class="sw">Frame · 375×780</div><h6>Colors</h6>
+<div class="sw"><i style="background:#c1121f"></i>Primary #C1121F</div><div class="sw"><i style="background:#a50f1b"></i>Primary-dark #A50F1B</div><div class="sw"><i style="background:#5a1a22"></i>Hero #5A1A22</div><div class="sw"><i style="background:#3c0f16"></i>Hero-dark #3C0F16</div><div class="sw"><i style="background:#fdecea"></i>Soft #FDECEA</div><div class="sw"><i style="background:#faf6f0"></i>Surface #FAF6F0</div>
+<h6>Typography</h6><div class="sw">Poppins · 24/17/13/12</div><h6>Radius</h6><div class="sw">Card 22 · Hero 32 · Button 16</div>
+<h6>Alur</h6><div style="line-height:1.6;color:#999">Splash → Beranda → pilih produk → isi UP &amp; tenor → HITUNG → Hasil → Simpan → Riwayat.</div></div>
+
+<div id="viewport"><div id="canvas">
+
+<!-- 01 SPLASH -->
+<div><div class="flabel">01 · Splash (Halaman Pembuka)</div>
+<div class="phone splash"><div class="sp-c" style="width:260px;height:260px;top:-80px;right:-90px"></div><div class="sp-c" style="width:200px;height:200px;bottom:60px;left:-80px"></div>
+<div class="status"><span>9:41</span><span>●●● 🔋</span></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 30px;text-align:center;position:relative">
+<div style="width:92px;height:92px;border-radius:28px;background:#fff;color:var(--t);display:grid;place-items:center;font-size:48px;font-weight:700;box-shadow:0 14px 30px rgba(0,0,0,.25)">%</div>
+<h1 style="font-size:34px;margin:22px 0 10px;line-height:1.15">Simulasi<br>Pinjaman</h1><p style="font-size:13px;opacity:.85;line-height:1.6">Hitung angsuran pinjaman dengan cepat dan akurat sesuai tabel tarif resmi.</p>
+<div class="pills"><span>Metode Flat</span><span>Bunga Otomatis</span><span>Unduh PDF</span></div></div>
+<div style="padding:0 24px 28px;text-align:center"><div class="spbtn">MULAI</div><small style="display:block;font-size:10px;opacity:.7;margin-top:12px">Hasil hanya simulasi dan bukan penawaran yang mengikat.</small></div></div></div>
+
+<!-- 02 BERANDA -->
+<div><div class="flabel">02 · Beranda</div>
+<div class="phone"><div class="status" style="color:#fff"><span>9:41</span><span>●●● 🔋</span></div>
+<div class="hero"><div class="tp"><div><p class="eyebrow">Beranda</p><h1>Selamat Datang</h1></div><div class="logo">%</div></div><p class="s">Simulasi pinjaman cepat sesuai tabel tarif resmi.</p></div>
+<div class="main">
+<div class="slide"><div class="art" style="background:linear-gradient(135deg,#e8452c,#a82a14)"><span class="tag">Jaminan BPKB · Usaha</span><svg width="150" viewBox="0 0 320 150"><rect x="92" y="66" width="136" height="62" rx="4" fill="#fff"/><rect x="82" y="42" width="156" height="26" rx="7" fill="rgba(255,255,255,.6)"/><rect x="146" y="90" width="28" height="38" rx="3" fill="rgba(0,0,0,.2)"/><rect x="104" y="82" width="30" height="24" rx="3" fill="rgba(0,0,0,.14)"/><rect x="186" y="82" width="30" height="24" rx="3" fill="rgba(0,0,0,.14)"/></svg></div>
+<div class="sbody"><h3>Kupedes</h3><p>Pinjaman untuk pemilik usaha dengan jaminan BPKB kendaraan bermotor. Kendaraan tetap bisa dipakai untuk usaha.</p><div class="facts"><span>Rp20,1 jt – Rp500 jt</span><span>Tenor 12–60 bulan</span></div><div class="btn p">MULAI SIMULASI</div></div></div>
+<div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="last"><div><small class="mute">Simulasi terakhir</small><b>Rp 2.868.333,33<span class="mute" style="font-weight:400"> /bln</span></b><small class="mute">Rp30.000.000 · 12 bulan</small></div><span class="link">Lihat riwayat ›</span></div></div>
+<div class="tabbar"><div class="on"><i>🏠</i>Beranda</div><div><i>🧮</i>Kalkulator</div><div><i>🕘</i>Riwayat<em class="badge">3</em></div><div><i>ℹ️</i>Tentang</div></div></div></div>
+
+<!-- 03 PILIH PRODUK -->
+<div><div class="flabel">03 · Kalkulator – Pilih Produk</div>
+<div class="phone"><div class="status" style="color:#fff"><span>9:41</span><span>●●● 🔋</span></div>
+<div class="hero"><div class="tp"><div><p class="eyebrow">Kalkulator</p><h1>Simulasi Pinjaman</h1></div><div class="logo">%</div></div><p class="s">Hitung angsuran dengan metode sewa modal flat.</p></div>
+<div class="main"><div class="card"><h2>Data Pinjaman</h2>
+<div class="prodbar" style="margin-top:12px"><span>Produk: <b>Kupedes</b></span><span class="link">Ganti ▴</span></div>
+<div class="opt"><div class="r" style="border:2px solid #ccc"></div><div>Amanah<small>Pembiayaan kendaraan bermotor syariah</small></div><em>Segera hadir</em></div>
+<div class="opt on"><div class="r"></div><div><b>Kupedes</b><small>Rp20,1 jt – Rp500 jt · tenor 12–60 bulan</small></div></div>
+<div class="opt off"><div class="r"></div><div>Arrum BPKB<small>Rp3 jt – Rp400 jt · tenor 12–36 bulan</small></div><em>Segera hadir</em></div>
+<div class="opt off"><div class="r"></div><div>Kreasi Multi Guna<small>Rp1 jt – Rp100 jt</small></div><em>Segera hadir</em></div>
+<div class="opt off"><div class="r"></div><div>KUR<small>Kredit Usaha Rakyat untuk UMKM</small></div><em>Segera hadir</em></div>
+</div></div>
+<div class="tabbar"><div><i>🏠</i>Beranda</div><div class="on"><i>🧮</i>Kalkulator</div><div><i>🕘</i>Riwayat</div><div><i>ℹ️</i>Tentang</div></div></div></div>
+
+<!-- 04 KALKULATOR KOSONG -->
+<div><div class="flabel">04 · Kalkulator – Kosong</div>
+<div class="phone"><div class="status" style="color:#fff"><span>9:41</span><span>●●● 🔋</span></div>
+<div class="hero"><div class="tp"><div><p class="eyebrow">Kalkulator</p><h1>Simulasi Pinjaman</h1></div><div class="logo">%</div></div><p class="s">Hitung angsuran dengan metode sewa modal flat.</p></div>
+<div class="main"><div class="card"><h2>Data Pinjaman</h2>
+<div class="prodbar" style="margin-top:12px"><span>Produk: <b>Kupedes</b></span><span class="link">Ganti ▾</span></div>
+<label class="lbl">Pokok Pinjaman</label><div class="amount"><span>Rp</span><b class="ph">0</b></div>
+<label class="lbl">Jangka Waktu</label><div class="tenors"><div>12<small>bulan</small></div><div>18<small>bulan</small></div><div>24<small>bulan</small></div><div>36<small>bulan</small></div><div>48<small>bulan</small></div><div>60<small>bulan</small></div></div>
+<label class="lbl">Bunga per bulan <small>(otomatis)</small></label><div class="lock">🔒 Menyesuaikan nominal &amp; tenor</div>
+<div class="acts"><div class="btn">CLEAR</div><div class="btn p">HITUNG</div></div></div>
+<div class="card empty"><div class="ico">%</div><b>Hasil belum tersedia</b>Isi pokok pinjaman, pilih tenor, lalu tekan Hitung.</div></div>
+<div class="tabbar"><div><i>🏠</i>Beranda</div><div class="on"><i>🧮</i>Kalkulator</div><div><i>🕘</i>Riwayat</div><div><i>ℹ️</i>Tentang</div></div></div></div>
+
+<!-- 05 KALKULATOR TERISI -->
+<div><div class="flabel">05 · Kalkulator – Terisi</div>
+<div class="phone"><div class="status" style="color:#fff"><span>9:41</span><span>●●● 🔋</span></div>
+<div class="hero"><div class="tp"><div><p class="eyebrow">Kalkulator</p><h1>Simulasi Pinjaman</h1></div><div class="logo">%</div></div><p class="s">Hitung angsuran dengan metode sewa modal flat.</p></div>
+<div class="main"><div class="card"><h2>Data Pinjaman</h2>
+<div class="prodbar" style="margin-top:12px"><span>Produk: <b>Kupedes</b></span><span class="link">Ganti ▾</span></div>
+<label class="lbl">Pokok Pinjaman</label><div class="amount f"><span>Rp</span><b>30.000.000</b></div>
+<div style="display:flex;gap:6px;margin-top:8px;overflow:hidden"><span class="link" style="background:var(--soft);border-radius:20px;padding:4px 10px;font-size:11px">30 jt</span><span class="link" style="background:var(--soft);border-radius:20px;padding:4px 10px;font-size:11px">50 jt</span><span class="link" style="background:var(--soft);border-radius:20px;padding:4px 10px;font-size:11px">75 jt</span><span class="link" style="background:var(--soft);border-radius:20px;padding:4px 10px;font-size:11px">100 jt</span></div>
+<label class="lbl">Jangka Waktu</label><div class="tenors"><div class="on">12<small>bulan</small></div><div>18<small>bulan</small></div><div>24<small>bulan</small></div><div>36<small>bulan</small></div><div>48<small>bulan</small></div><div>60<small>bulan</small></div></div>
+<label class="lbl">Bunga per bulan <small>(otomatis)</small></label><div class="lock v">🔒 1,20% per bulan</div>
+<div class="acts"><div class="btn">CLEAR</div><div class="btn p">HITUNG</div></div></div></div>
+<div class="tabbar"><div><i>🏠</i>Beranda</div><div class="on"><i>🧮</i>Kalkulator</div><div><i>🕘</i>Riwayat</div><div><i>ℹ️</i>Tentang</div></div></div></div>
+
+<!-- 06 HASIL -->
+<div><div class="flabel">06 · Hasil Simulasi</div>
+<div class="phone"><div class="status" style="color:#fff"><span>9:41</span><span>●●● 🔋</span></div>
+<div class="hero" style="padding-bottom:60px"><div class="tp"><div><p class="eyebrow">Kalkulator</p><h1>Simulasi Pinjaman</h1></div><div class="logo">%</div></div></div>
+<div class="main" style="margin-top:-40px">
+<div class="res"><small>Angsuran per Bulan</small><strong>Rp 2.868.333,33</strong><div class="sub"><span>Total Pengembalian</span><b>Rp 34.420.000</b></div></div>
+<div class="card" style="padding:14px 18px"><h2 style="margin-bottom:6px">Rincian</h2>
+<div class="rw"><span>Pokok pinjaman</span><b>Rp30.000.000</b></div><div class="rw"><span>Kelompok pinjaman</span><b>Kelompok 2</b></div><div class="rw"><span>Jangka waktu</span><b>12 bulan</b></div><div class="rw"><span>Bunga</span><b>1,20% per bulan</b></div><div class="rw"><span>Sewa modal per bulan</span><b>Rp360.000</b></div><div class="rw"><span>Total sewa modal</span><b>Rp4.320.000</b></div><div class="rw"><span>Biaya administrasi</span><b>Rp100.000</b></div><div class="rw"><span>Biaya provisi</span><b>Rp0</b></div><div class="rw t"><span>Total biaya</span><b>Rp4.420.000</b></div>
+<div class="acts" style="grid-template-columns:1fr 1fr"><div class="btn p">SIMPAN</div><div class="btn o">UNDUH PDF</div></div></div></div>
+<div class="tabbar"><div><i>🏠</i>Beranda</div><div class="on"><i>🧮</i>Kalkulator</div><div><i>🕘</i>Riwayat</div><div><i>ℹ️</i>Tentang</div></div>
+<div class="toast">Tersimpan ke riwayat</div></div></div>
+
+<!-- 07 RIWAYAT -->
+<div><div class="flabel">07 · Riwayat</div>
+<div class="phone"><div class="status" style="color:#fff"><span>9:41</span><span>●●● 🔋</span></div>
+<div class="hero"><div class="tp"><div><p class="eyebrow">Tersimpan</p><h1>Riwayat</h1></div><div class="logo">%</div></div><p class="s">Simulasi yang pernah kamu simpan.</p></div>
+<div class="main"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="mute" style="color:#fff;font-weight:600;background:var(--t);padding:3px 10px;border-radius:12px">3 simulasi tersimpan</span><span class="btn d" style="padding:6px 12px;font-size:11px;border-radius:12px">Hapus Semua</span></div>
+<div class="hc"><div class="tp"><span>Kupedes</span><span>10 Des 2026</span></div><b class="a">Rp 2.868.333,33</b><div class="m">Rp30.000.000 · 12 bulan · 1,20%</div><div class="ac"><span>Detail</span><span class="x">Hapus</span></div></div>
+<div class="hc"><div class="tp"><span>Kupedes</span><span>09 Des 2026</span></div><b class="a">Rp 3.912.500,00</b><div class="m">Rp75.000.000 · 24 bulan · 1,00%</div><div class="ac"><span>Detail</span><span class="x">Hapus</span></div></div>
+<div class="hc"><div class="tp"><span>Kupedes</span><span>07 Des 2026</span></div><b class="a">Rp 7.478.055,56</b><div class="m">Rp200.000.000 · 36 bulan · 0,93%</div><div class="ac"><span>Detail</span><span class="x">Hapus</span></div></div></div>
+<div class="tabbar"><div><i>🏠</i>Beranda</div><div><i>🧮</i>Kalkulator</div><div class="on"><i>🕘</i>Riwayat<em class="badge">3</em></div><div><i>ℹ️</i>Tentang</div></div></div></div>
+
+<!-- 08 DETAIL SHEET -->
+<div><div class="flabel">08 · Detail Simulasi (Bottom Sheet)</div>
+<div class="phone"><div class="status" style="color:#fff"><span>9:41</span><span>●●● 🔋</span></div>
+<div class="hero"><div class="tp"><div><p class="eyebrow">Tersimpan</p><h1>Riwayat</h1></div><div class="logo">%</div></div></div>
+<div class="dim"></div>
+<div class="sheet" style="top:130px"><div class="grab"></div><div style="display:flex;justify-content:space-between;align-items:center"><h2>Detail Simulasi</h2><span style="width:30px;height:30px;border-radius:50%;background:#f3f4f6;display:grid;place-items:center">✕</span></div>
+<div class="res" style="margin-top:12px;padding:16px"><small>Angsuran per Bulan</small><strong style="font-size:26px">Rp 3.912.500,00</strong><div class="sub"><span>Total Pengembalian</span><b>Rp 93.900.000</b></div></div>
+<div class="rw"><span>Pokok pinjaman</span><b>Rp75.000.000</b></div><div class="rw"><span>Kelompok / tenor</span><b>3 · 24 bulan</b></div><div class="rw"><span>Bunga</span><b>1,00% per bulan</b></div><div class="rw"><span>Total sewa modal</span><b>Rp18.000.000</b></div><div class="rw"><span>Biaya administrasi</span><b>Rp150.000</b></div><div class="rw"><span>Biaya provisi (1%)</span><b>Rp750.000</b></div><div class="rw t"><span>Total biaya</span><b>Rp18.900.000</b></div>
+<div class="btn o" style="margin-top:14px">UNDUH PDF</div></div></div></div>
+
+<!-- 09 RIWAYAT KOSONG -->
+<div><div class="flabel">09 · Riwayat – Empty State</div>
+<div class="phone"><div class="status" style="color:#fff"><span>9:41</span><span>●●● 🔋</span></div>
+<div class="hero"><div class="tp"><div><p class="eyebrow">Tersimpan</p><h1>Riwayat</h1></div><div class="logo">%</div></div><p class="s">Simulasi yang pernah kamu simpan.</p></div>
+<div class="main"><div class="card empty" style="padding:50px 20px"><div class="ico">◷</div><b>Belum ada riwayat</b>Hasil simulasi yang kamu simpan akan muncul di sini.<div class="btn p" style="margin-top:20px">Mulai Simulasi</div></div></div>
+<div class="tabbar"><div><i>🏠</i>Beranda</div><div><i>🧮</i>Kalkulator</div><div class="on"><i>🕘</i>Riwayat</div><div><i>ℹ️</i>Tentang</div></div></div></div>
+
+<!-- 10 KONFIRMASI -->
+<div><div class="flabel">10 · Dialog Konfirmasi Hapus</div>
+<div class="phone"><div class="status" style="color:#fff"><span>9:41</span><span>●●● 🔋</span></div>
+<div class="hero"><div class="tp"><div><p class="eyebrow">Tersimpan</p><h1>Riwayat</h1></div><div class="logo">%</div></div></div>
+<div class="main"><div class="hc"><div class="tp"><span>Kupedes</span><span>10 Des 2026</span></div><b class="a">Rp 2.868.333,33</b><div class="m">Rp30.000.000 · 12 bulan</div></div><div class="hc"><div class="tp"><span>Kupedes</span><span>09 Des 2026</span></div><b class="a">Rp 3.912.500,00</b></div></div>
+<div class="dim"></div>
+<div class="dlg"><div style="width:54px;height:54px;border-radius:50%;background:var(--soft);color:var(--t);display:grid;place-items:center;font-size:24px;margin:0 auto 10px">🗑</div><h2>Hapus semua riwayat?</h2><p class="mute" style="margin-top:6px">3 simulasi tersimpan akan dihapus permanen.</p>
+<div class="acts"><div class="btn" style="background:#f3f4f6;color:#555">Batal</div><div class="btn p">Ya, Hapus</div></div></div></div></div>
+
+<!-- 11 TENTANG -->
+<div><div class="flabel">11 · Tentang</div>
+<div class="phone"><div class="status" style="color:#fff"><span>9:41</span><span>●●● 🔋</span></div>
+<div class="hero"><div class="tp"><div><p class="eyebrow">Informasi</p><h1>Tentang</h1></div><div class="logo">%</div></div><p class="s">Cara hitung dan tabel bunga resmi.</p></div>
+<div class="main"><div class="card" style="padding:14px 18px"><h2>Rumus</h2><ol><li>Sewa modal per bulan = UP × bunga</li><li>Total sewa modal = sewa modal × tenor</li><li>Total biaya = sewa modal + admin + provisi</li><li>Total pengembalian = UP + total biaya</li><li>Angsuran per bulan = pengembalian ÷ tenor</li></ol></div>
+<h2 style="font-size:14px;margin:0 4px 8px">Tabel Bunga per Bulan</h2>
+<div class="card" style="padding:8px"><table><tr><th>Kel.</th><th>12</th><th>18</th><th>24</th><th>36</th><th>48</th><th>60</th></tr>
+<tr><td>1</td><td>1,20</td><td>1,20</td><td>1,20</td><td>1,25</td><td>1,29</td><td>1,33</td></tr>
+<tr><td>2</td><td>1,20</td><td>1,20</td><td>1,20</td><td>1,25</td><td>1,28</td><td>1,33</td></tr>
+<tr><td>3</td><td>1,00</td><td>1,00</td><td>1,00</td><td>1,04</td><td>1,07</td><td>1,10</td></tr>
+<tr><td>4–7</td><td>0,91</td><td>0,90</td><td>0,90</td><td>0,93</td><td>0,95</td><td>0,97</td></tr></table></div></div>
+<div class="tabbar"><div><i>🏠</i>Beranda</div><div><i>🧮</i>Kalkulator</div><div><i>🕘</i>Riwayat</div><div class="on"><i>ℹ️</i>Tentang</div></div></div></div>
+
+</div></div>
+<script>
+const vp=document.getElementById("viewport"),cv=document.getElementById("canvas");let s=.55,x=20,y=20;
+function apply(){cv.style.transform=`translate(${x}px,${y}px) scale(${s})`;document.getElementById("zl").textContent=Math.round(s*100)+"%"}
+function zoom(f){const cx=vp.clientWidth/2,cy=vp.clientHeight/2;x=cx-(cx-x)*f;y=cy-(cy-y)*f;s*=f;apply()}
+function fit(){s=Math.min(.6,vp.clientHeight/900);x=20;y=20;apply()}
+function go(i){const f=cv.children[i];s=.8;x=-f.offsetLeft*s+60;y=-f.offsetTop*s+20;apply()}
+let d=null;vp.onmousedown=e=>{d=[e.clientX-x,e.clientY-y];vp.style.cursor="grabbing"};
+window.onmouseup=()=>{d=null;vp.style.cursor="grab"};window.onmousemove=e=>{if(d){x=e.clientX-d[0];y=e.clientY-d[1];apply()}};
+vp.addEventListener("wheel",e=>{e.preventDefault();if(e.ctrlKey||e.metaKey){const f=e.deltaY<0?1.1:.9,r=vp.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top;x=cx-(cx-x)*f;y=cy-(cy-y)*f;s*=f}else{x-=e.deltaX||e.deltaY}apply()},{passive:false});
+fit();
+</script>
+</body>
+</html>

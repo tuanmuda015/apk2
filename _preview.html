@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6C4DFF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SimPin">
+<meta name="description" content="Simulasi pinjaman cepat dan akurat – Amanah, Kupedes, Arrum, Kreasi, KUR.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+<link rel="apple-touch-icon" href="./icons/icon.svg">
+<title>Simulasi Pinjaman</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <div id="screen" style="position:absolute;inset:0;display:flex;flex-direction:column"></div>
+  <div id="overlay"></div>
+  <div id="toast-root"></div>
+</div>
+<script>try{sessionStorage.setItem("simpin.splash.v1","1");}catch(e){}</script><script src="./data.js"></script>
+<script src="./store.js"></script>
+<script src="./icons.js"></script>
+<script src="./app.js"></script>
+<script>window.addEventListener("load",function(){setTimeout(function(){var d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;z-index:9999;background:#000;color:#0f0;font-size:10px;padding:2px;margin:0";d.textContent="clientW="+document.documentElement.clientWidth+" innerW="+innerWidth+" bodyW="+document.body.getBoundingClientRect().width.toFixed(0)+" scrollW="+document.documentElement.scrollWidth;document.body.appendChild(d);},900);});</script></body>
+</html>
